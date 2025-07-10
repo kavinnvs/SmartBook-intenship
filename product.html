@@ -1,0 +1,33 @@
+const books = [
+  { id: 1, title: "Book One", author: "Author A", price: 299 },
+  { id: 2, title: "Book Two", author: "Author B", price: 199 },
+  { id: 3, title: "Book Three", author: "Author C", price: 399 }
+];
+
+const listContainer = document.getElementById("book-list");
+
+if (listContainer) {
+  for (const book of books) {
+    const card = document.createElement("div");
+    card.className = "book-card";
+
+card.innerHTML = `
+  <h3>${book.title}</h3>
+  <p>by ${book.author}</p>
+  <p>₹${book.price}</p>
+  <button type="button" onclick="viewBook(${book.id})">View Details</button>
+  <button type="button" onclick="addToCart(${book.id})">Add to Cart</button>
+`;
+
+
+    listContainer.appendChild(card);
+  }
+}
+
+function viewBook(id) {
+  console.log("Viewing book:", id);
+}
+
+function addToCart(id) {
+  console.log("Adding to cart:", id);
+}
